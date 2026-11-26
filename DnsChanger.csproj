@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>DnsChanger</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net9.0-windows7.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Remove="TurboDns\App.xaml" />
+    <ApplicationDefinition Include="TurboDns\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="TurboDns\DnsManagerWindow.xaml" />
+    <Page Remove="TurboDns\MainWindow.xaml" />
+    <Page Include="TurboDns\DnsManagerWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="dnsmanagerwindow.xaml" />
+    <Page Include="TurboDns\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Resource Remove="background.png" />
+    <Resource Remove="dnsnetworksca_logo_icon_171241.ico" />
+    <Resource Include="background.png" LogicalName="background.png" />
+    <Resource Include="dnsnetworksca_logo_icon_171241.ico" LogicalName="dnsnetworksca_logo_icon_171241.ico" />
+    <Resource Include="pin_active.png" LogicalName="pin_active.png" />
+    <Resource Include="pin_inactive.png" LogicalName="pin_inactive.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="9.0.0" />
+  </ItemGroup>
+</Project>

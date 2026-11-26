@@ -1,0 +1,331 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="TurboDns.DnsManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DNS Changer - Manage Providers"
+        Height="630"
+        Width="760"
+        Background="#00FFFFFF"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="50" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="16" />
+  </WindowChrome.WindowChrome>
+
+  <Border Padding="16" Background="#070B09" BorderBrush="#1E342A" BorderThickness="1.2" CornerRadius="16">
+    <UIElement.Effect>
+      <DropShadowEffect BlurRadius="22" ShadowDepth="0" Opacity="0.55" Color="#CC000000" />
+    </UIElement.Effect>
+
+    <Grid>
+      <Ellipse Width="420" Height="320" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-130,-90,0" IsHitTestVisible="False">
+        <Ellipse.Fill>
+          <RadialGradientBrush>
+            <GradientStop Color="#2010B981" Offset="0" />
+            <GradientStop Color="#00070B09" Offset="1" />
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+      </Ellipse>
+
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- HEADER WITH CENTERED ADD / EDIT SWITCHER -->
+        <Border Grid.Row="0" CornerRadius="14" BorderBrush="#204A38" BorderThickness="1" Padding="14,10">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+              <GradientStop Color="#0E1C16" Offset="0" />
+              <GradientStop Color="#0A130F" Offset="1" />
+            </LinearGradientBrush>
+          </Border.Background>
+          <Grid>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+              <Grid Width="28" Height="28" Margin="0,0,10,0">
+                <Ellipse Width="28" Height="28" Fill="#059669" />
+                <Path Fill="#ECFDF5" Data="M14,6 L8,15 L13,15 L12,22 L18,13 L13,13 Z" Stretch="Uniform" Width="12" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Grid>
+              <TextBlock Text="DNS Changer" FontSize="17" FontWeight="Bold" Foreground="#ECFDF5" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- CENTERED 2 BUTTONS: ADD | EDIT -->
+            <Border HorizontalAlignment="Center" VerticalAlignment="Center" Background="#080D0B" BorderBrush="#1C3027" BorderThickness="1" CornerRadius="10" Padding="3" WindowChrome.IsHitTestVisibleInChrome="True">
+              <StackPanel Orientation="Horizontal">
+                <Button Height="30" MinWidth="92" Padding="14,4" BorderThickness="0" Click="SwitchToAddMode_Click" Cursor="Hand">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border Name="Bd" CornerRadius="8" Padding="14,4">
+                        <Border.Style>
+                          <Style TargetType="Border">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding IsAddMode}" Value="True">
+                                <Setter Property="Background" Value="#059669" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Border.Style>
+                        <TextBlock Text="+ Add" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                              <Setter Property="Foreground" Value="#87A096" />
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsAddMode}" Value="True">
+                                  <Setter Property="Foreground" Value="#FFFFFF" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </TextBlock.Style>
+                        </TextBlock>
+                      </Border>
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
+
+                <Button Height="30" MinWidth="92" Padding="14,4" Margin="3,0,0,0" BorderThickness="0" Click="SwitchToEditMode_Click" Cursor="Hand">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border Name="Bd" CornerRadius="8" Padding="14,4">
+                        <Border.Style>
+                          <Style TargetType="Border">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding IsAddMode}" Value="False">
+                                <Setter Property="Background" Value="#059669" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Border.Style>
+                        <TextBlock Text="✎ Edit" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                              <Setter Property="Foreground" Value="#87A096" />
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsAddMode}" Value="False">
+                                  <Setter Property="Foreground" Value="#FFFFFF" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </TextBlock.Style>
+                        </TextBlock>
+                      </Border>
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
+              </StackPanel>
+            </Border>
+
+            <Button HorizontalAlignment="Right" VerticalAlignment="Center" Width="32" Height="32" Style="{StaticResource WindowIconButton}" WindowChrome.IsHitTestVisibleInChrome="True" Click="Close_Click">
+              <TextBlock Text="✕" Foreground="#A7BEB4" FontSize="14" FontWeight="Bold" />
+            </Button>
+          </Grid>
+        </Border>
+
+        <!-- CONTENT -->
+        <Grid Grid.Row="1" Margin="0,14,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+
+          <!-- LEFT: SAVED PROVIDERS LIST (ONLY IN EDIT MODE) -->
+          <Border Grid.Column="0" Width="370" Margin="0,0,14,0" Visibility="{Binding EditPanelVisibility}" Background="#0D1511" BorderBrush="#1A2E26" BorderThickness="1" CornerRadius="14" Padding="14">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <TextBlock Grid.Row="0" Text="SAVED PROVIDERS" FontSize="10.5" FontWeight="Bold" Foreground="#87A096" Margin="2,0,0,10" />
+              <ListBox Name="ProvidersList" Grid.Row="1" Background="#00FFFFFF" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding Providers}" SelectedItem="{Binding SelectedProvider}">
+                <ListBox.ItemContainerStyle>
+                  <Style TargetType="ListBoxItem">
+                    <Setter Property="Background" Value="#101A15" />
+                    <Setter Property="BorderBrush" Value="#1A2D25" />
+                    <Setter Property="BorderThickness" Value="1" />
+                    <Setter Property="Padding" Value="12,10" />
+                    <Setter Property="Margin" Value="0,0,0,8" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Cursor" Value="Hand" />
+                    <Setter Property="Template">
+                      <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                          <Border Name="ItemBd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                          </Border>
+                          <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                              <Setter TargetName="ItemBd" Property="Background" Value="#15241D" />
+                              <Setter TargetName="ItemBd" Property="BorderBrush" Value="#2A4C3E" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                              <Setter TargetName="ItemBd" Property="Background" Value="#1C10B981" />
+                              <Setter TargetName="ItemBd" Property="BorderBrush" Value="#10B981" />
+                              <Setter TargetName="ItemBd" Property="BorderThickness" Value="1.5" />
+                            </Trigger>
+                          </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                      </Setter.Value>
+                    </Setter>
+                  </Style>
+                </ListBox.ItemContainerStyle>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel>
+                      <TextBlock FontSize="13.5" FontWeight="SemiBold" Foreground="#ECFDF5" Text="{Binding Name}" />
+                      <ItemsControl Margin="0,3,0,0" ItemsSource="{Binding Servers}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <TextBlock Foreground="#87A096" FontSize="11.5" Margin="0,0,12,0" Text="{Binding}" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ListBox>
+            </Grid>
+          </Border>
+
+          <!-- RIGHT: SEPARATED ADD / EDIT FORM -->
+          <Border Grid.Column="1" MaxWidth="480" Background="#0D1511" BorderBrush="#1A2E26" BorderThickness="1" CornerRadius="14" Padding="24">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+
+              <TextBlock Grid.Row="0" Text="{Binding ModeTitleText}" FontSize="11" FontWeight="Bold" Foreground="#34D399" Margin="0,0,0,16" />
+
+              <StackPanel Grid.Row="1" VerticalAlignment="Top">
+                <TextBlock Text="Provider Name" FontSize="13" FontWeight="SemiBold" Foreground="#ECFDF5" Margin="0,0,0,6" />
+                <Grid>
+                  <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}" FontSize="13.5" Padding="14,9" Height="42" />
+                  <TextBlock Text="e.g. Cloudflare, Google DNS..." IsHitTestVisible="False" Foreground="#5A756A" FontSize="13" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding EditName}" Value="">
+                            <Setter Property="Visibility" Value="Visible" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </Grid>
+
+                <TextBlock Text="Primary DNS" FontSize="13" FontWeight="SemiBold" Foreground="#ECFDF5" Margin="0,16,0,6" />
+                <Grid>
+                  <TextBox Text="{Binding EditDns1, UpdateSourceTrigger=PropertyChanged}" FontSize="13.5" Padding="14,9" Height="42" />
+                  <TextBlock Text="e.g. 1.1.1.1" IsHitTestVisible="False" Foreground="#5A756A" FontSize="13" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding EditDns1}" Value="">
+                            <Setter Property="Visibility" Value="Visible" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </Grid>
+
+                <TextBlock Text="Secondary DNS (Optional)" FontSize="13" FontWeight="SemiBold" Foreground="#ECFDF5" Margin="0,16,0,6" />
+                <Grid>
+                  <TextBox Text="{Binding EditDns2, UpdateSourceTrigger=PropertyChanged}" FontSize="13.5" Padding="14,9" Height="42" />
+                  <TextBlock Text="e.g. 1.0.0.1" IsHitTestVisible="False" Foreground="#5A756A" FontSize="13" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding EditDns2}" Value="">
+                            <Setter Property="Visibility" Value="Visible" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </Grid>
+
+                <CheckBox Content="Pin to top of provider list" Margin="0,18,0,0" Foreground="#DCF0E8" FontSize="13" IsChecked="{Binding EditPinned}" />
+              </StackPanel>
+
+              <!-- ADD MODE BUTTON -->
+              <StackPanel Grid.Row="2" Margin="0,16,0,0" Visibility="{Binding AddPanelVisibility}">
+                <Button Height="42" Padding="12,6" Command="{Binding AddCommand}">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border Name="CreateBd" CornerRadius="10">
+                        <Border.Background>
+                          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#10B981" Offset="0" />
+                            <GradientStop Color="#059669" Offset="1" />
+                          </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="+ Create Provider" Foreground="#FFFFFF" FontSize="13.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="CreateBd" Property="Opacity" Value="0.9" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
+              </StackPanel>
+
+              <!-- EDIT MODE BUTTONS -->
+              <Grid Grid.Row="2" Margin="0,16,0,0" Visibility="{Binding EditPanelVisibility}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="1.3*" />
+                  <ColumnDefinition Width="10" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Height="42" Padding="10,6" Command="{Binding SaveCommand}">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border Name="SaveBd" CornerRadius="10">
+                        <Border.Background>
+                          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#10B981" Offset="0" />
+                            <GradientStop Color="#059669" Offset="1" />
+                          </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="✓ Save Changes" Foreground="#FFFFFF" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="SaveBd" Property="Opacity" Value="0.9" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
+
+                <Button Grid.Column="2" Height="42" Padding="10,6" Background="#1CEB5757" BorderBrush="#66EF5350" BorderThickness="1" Command="{Binding DeleteCommand}">
+                  <TextBlock Text="Delete" Foreground="#F87171" FontWeight="SemiBold" />
+                </Button>
+              </Grid>
+            </Grid>
+          </Border>
+        </Grid>
+
+        <!-- FOOTER -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+          <Button Content="Done" Width="110" Height="38" Padding="12,6" Background="#101A15" BorderBrush="#28483A" BorderThickness="1" Click="Close_Click" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,34 @@
+[
+  {
+    "Name": "Google DNS",
+    "Servers": [
+      "8.8.8.8",
+      "8.4.4.8"
+    ],
+    "IsPinned": true
+  },
+  {
+    "Name": "Cloudflare",
+    "Servers": [
+      "1.1.1.1",
+      "1.0.0.1"
+    ],
+    "IsPinned": true
+  },
+  {
+    "Name": "OpenDNS",
+    "Servers": [
+      "208.67.222.222",
+      "208.67.220.220"
+    ],
+    "IsPinned": false
+  },
+  {
+    "Name": "Quad9",
+    "Servers": [
+      "9.9.9.9",
+      "149.112.112.112"
+    ],
+    "IsPinned": false
+  }
+]
